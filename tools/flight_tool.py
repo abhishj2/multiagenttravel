@@ -1,12 +1,8 @@
 
-import os
 import requests
+import streamlit as st
 
-from dotenv import load_dotenv
-
-load_dotenv()
-
-API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
+API_KEY = st.secrets["AVIATIONSTACK_API_KEY"]
 
 
 def search_flights(query):

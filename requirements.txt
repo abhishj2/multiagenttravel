@@ -7,7 +7,6 @@ langchain-tavily
 psycopg[binary]
 psycopg_pool
 langgraph-checkpoint-postgres
-python-dotenv
 tavily-python
 requests
 streamlit

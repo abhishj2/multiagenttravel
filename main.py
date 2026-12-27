@@ -1,8 +1,8 @@
-import os
 from typing import TypedDict, Annotated
 
 import psycopg
 import operator
+import streamlit as st
 
 
 from langgraph.graph import StateGraph, START, END
@@ -16,20 +16,12 @@ from langchain_groq import ChatGroq
 from tools.tavily_tool import tavily_search
 from tools.flight_tool import search_flights
 
-from dotenv import load_dotenv
-
-load_dotenv()
-
-
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
-    api_key=os.getenv("GROQ_API_KEY"),
+    api_key=st.secrets["GROQ_API_KEY"],
     temperature=0.3
 )
-DATABASE_URL=os.getenv("DATABASE_URL")
-
-if not DATABASE_URL:
-    raise ValueError("DATABASE_URL is missing from .env")
+DATABASE_URL = st.secrets["DATABASE_URL"]
 
 class TravelState(TypedDict):
     messages: Annotated[list[AnyMessage], operator.add]
