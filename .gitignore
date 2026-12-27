@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+langgraph_env3/

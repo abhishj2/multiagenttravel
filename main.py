@@ -21,10 +21,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-llm=ChatGroq(
+llm = ChatGroq(
     model="openai/gpt-oss-120b",
+    api_key=os.getenv("GROQ_API_KEY"),
+    temperature=0.3
 )
-
 DATABASE_URL=os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
